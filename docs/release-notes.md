@@ -19,6 +19,7 @@ A short, plain-language history. Technical details for each version are on the [
 - Print statements and tables now come back in the order you wrote them, instead of all the text being moved to the top.
 - The `Pipeline:` line now includes narrowing steps such as `.Take(2)` and `.Skip(3)` — `GetElements("Walls").Select(w => new { w.Id }).Take(2).Table()` shows `198 → 2 → table`. Sorting and projection steps stay quiet, and the same calls on an ordinary list do not report.
 - A line that is only a statement — one ending in a semicolon, or a declaration such as `var w = GetElements("Walls");` — prints nothing, as in C#. The last line's value is shown when you leave off the semicolon (`GetElements("Walls").Count()`); use `Println(...)` to print from a statement, and `.Table()` to display a list of rows. The REPL no longer adds explanatory hint text to empty output; that guidance lives in the docs and help.
+- `Println(...)` of a list now shows the same readable rows as leaving the list bare — one item per line (`01 - …`, `02 - …`) — instead of a technical type name.
 - The built-in parameter list now shows `Category` once instead of twice.
 - `x.GetType().Name` works again to get an element's type name as text. The rest of .NET reflection stays blocked.
 
