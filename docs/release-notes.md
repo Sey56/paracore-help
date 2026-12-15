@@ -2,6 +2,66 @@
 
 A short, plain-language history. Technical details for each version are on the [GitHub release page](https://github.com/Sey56/Paracore/releases).
 
+## 4.9.1 — December 2026
+
+**A patch that makes scripts give more accurate answers and clearer errors.** Most of this update is to the engine, the Revit add-in and the desktop app. A smaller part updates Paracore-Gen, the server AI assistants use.
+
+### Numbers and filters you can trust
+
+- Asking a text or ID parameter for a number used to give you a made-up `0`. Now Paracore tells you the value is not numeric instead.
+- If you filter by a value that does not exist in your project — a level name that is not a real level, for example — Paracore now says so and suggests the real names. A value that is real but simply has no matching elements still correctly returns zero.
+- The parameter list for an element no longer shows the same row twice or mixes an element's own values with its type's values. It now shows one scope per element.
+- A plain table of elements no longer fails on categories that have no Family/Type, and reads of native properties are much faster — large parameter tables no longer freeze Revit.
+
+### Errors point at your line, and failures are honest
+
+- Compile errors now report the column in **your** code, not a column offset by Paracore's hidden setup lines.
+- An error is no longer printed twice with two cross marks.
+- When a script fails, it now names the work it already committed instead of a misleading "partial result". A failed transaction still rolls everything back; earlier successful ones are reported honestly.
+- The REPL and the Gallery now behave the same way — one engine, one result. A script that writes is no longer wrapped in an all-or-nothing group in one channel but not the other.
+- Dry runs count each transaction once, instead of counting the undo as a second change.
+
+### Loading families and working with files in the REPL
+
+- You can load a family by name in the REPL again — placing a door or a structural section no longer hits a file-access refusal.
+- Agent scripts can now create, read, edit and delete files inside a configurable set of allowed folders, with no prompt for each operation. Raw `System.IO` and raw Revit file calls stay blocked, and protected system folders and the Revit Addins folder are always refused. Family files (`.rfa`) can be opened and saved inside the allowed folders.
+- Code completion in the REPL reads from metadata, so it works with Revit closed.
+
+### Dynamo export
+
+- Exporting a gallery script to Dynamo no longer needs Revit to be open — the export is a compile step, and it now runs through the desktop app's own service.
+- Graph export now works for Revit 2026 and 2027 as well as 2025, and correctly reads version numbers written in build form (such as `27.1.0.45`).
+- Parameter descriptions written as `///` comments, `<summary>` blocks or `[Unit("mm")]` now appear as labels in the exported graph.
+- In element-picker parameters, `[Select]` on a list now lets you pick several elements in one Revit session.
+
+### The desktop app
+
+- The welcome screen's three feature cards now open the help guide for that feature — the **REPL**, the **Gallery**, or the **Sentinels** — ordered REPL first, then Gallery, then Sentinels. The text is shorter, the false "Engine ready" pulse is gone, the overlay is opaque so the Run button no longer shows through, and the screen fits a small window.
+- Copying or exporting a table now gives you the rows you filtered to, not every row.
+- The configurator resolves parameter availability once, so a gated parameter no longer blocks Run with a false "Required" error.
+- Gallery search is literal again — a word like `Active` no longer matches unrelated scripts.
+- The script Builder now explains why it needs a live Revit connection instead of silently doing nothing, and no longer shows a misleading green "System Ready" status.
+
+### When a delete does nothing, it now tells you
+
+If you ran a bulk delete and every element was skipped — for example because the elements were pinned — Paracore used to report success. Now it tells you plainly that nothing was deleted and why, and names the pinned elements so you can unpin them. A delete that genuinely fails gives you the reason.
+
+### Exporting a view will not quietly show you the wrong one
+
+Revit can have several views with the same name — a ground floor plan might exist as both a floor plan and a ceiling plan. If you asked to export one by name, Paracore used to grab the first match. Now, if a name is ambiguous, it lists the choices and asks you to add the view type, like `02 - Ground Floor Plan (FloorPlan)`. And when a view template stops Paracore hiding dimensions and tags, the image comes back **with a warning** instead of looking clean when it is not.
+
+### For AI assistant users (Paracore-Gen)
+
+This patch also updates the MCP server, now at **version 2.1.4**:
+
+- Charts now come back with their **actual numbers and totals** in the chat, instead of a note telling you to look in a tab that an AI assistant does not have.
+- View export follows the same unambiguous naming rule described above.
+- The server now tells an AI assistant up front what it is not allowed to do (certain low-level reflection calls), so it spends less time trying things that will be refused.
+
+### Downloads
+
+Everything is on the [v4.9.1 release page](https://github.com/Sey56/Paracore/releases/tag/v4.9.1) in one place: the desktop app, the Revit add-in, the VS Code extension, and Paracore-Gen. Install the desktop app and add-in together; the extension and Paracore-Gen are optional. The VS Code extension is unchanged in this patch (it was last changed in 4.8.4) and is simply repackaged so all four carry matching versions.
+
 ## 4.9.0 — November 2026
 
 **Write code without opening Revit, get useful suggestions while you type, and export your scripts to Dynamo.**
