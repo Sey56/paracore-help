@@ -8,10 +8,10 @@ A short, plain-language history. Technical details for each version are on the [
 
 ### Numbers and filters you can trust
 
-- Asking a text or ID parameter for a number used to give you a made-up `0`. Now Paracore tells you the value is not numeric instead.
+- Asking a number for a Level (such as "Base Constraint") or a text parameter used to give you a made-up `0` that looked real. Now Paracore tells you the value is not a number and points you to the right accessor.
 - If you filter by a value that does not exist in your project — a level name that is not a real level, for example — Paracore now says so and suggests the real names. A value that is real but simply has no matching elements still correctly returns zero.
-- The parameter list for an element no longer shows the same row twice or mixes an element's own values with its type's values. It now shows one scope per element.
-- A plain table of elements no longer fails on categories that have no Family/Type, and reads of native properties are much faster — large parameter tables no longer freeze Revit.
+- The parameter list now respects what you are looking at. `GetElements<Floor>().First().CombinedParams().Table()` shows the Floor's own (instance) parameters plus native properties; `GetElements<FloorType>().First().CombinedParams().Table()` shows the type's parameters plus native properties, and no instance parameters. Previously it showed both scopes for everything — duplicating every row on a type and mixing a floor's `Thickness` with its type's `Default Thickness`. Native properties appear in both because they belong to neither scope.
+- A plain table of elements no longer fails on a Room. `GetElements("Rooms").Table()` used to raise because a Room has no Family or Type parameter; it now falls back to `Id | Name | Category` (plus `Area` where present, in your project's area unit). The same fix covers any category without Family/Type. Reads of native properties are also much faster, so large parameter tables no longer freeze Revit.
 
 ### Errors point at your line, and failures are honest
 
