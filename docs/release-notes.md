@@ -50,7 +50,7 @@ A short, plain-language history. Technical details for each version are on the [
 - Copying or exporting a table now gives you the rows you filtered to, not every row.
 - The configurator resolves parameter availability once, so a gated parameter no longer blocks Run with a false "Required" error.
 - Gallery search is literal again — a word like `Active` no longer matches unrelated scripts.
-- The script Builder now explains why it needs a live Revit connection instead of silently doing nothing, and no longer shows a misleading green "System Ready" status.
+- The script Builder (Visual Query Builder) now works without Revit open. Categories and parameters fall back to the last ones you saw in Revit, or a built-in list of common categories and their standard parameters, so you can build a query and generate its script while Revit is closed. Generation already ran locally; only the lists needed Revit. It also no longer shows a misleading green "System Ready" status.
 
 ### When a delete does nothing, it now tells you
 
