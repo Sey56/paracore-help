@@ -8,16 +8,17 @@ A short, plain-language history. Technical details for each version are on the [
 
 ### Numbers and filters you can trust
 
-- Asking a number for a Level (such as "Base Constraint") or a text parameter used to give you a made-up `0` that looked real. Now Paracore tells you the value is not a number and points you to the right accessor.
+- Asking a number for an ElementId parameter (such as a Wall's "Base Constraint") or a text parameter used to give you a made-up `0` that looked real. Now Paracore tells you the value is not a number and points you to the right accessor.
 - If you filter by a value that does not exist in your project — a level name that is not a real level, for example — Paracore now says so and suggests the real names. A value that is real but simply has no matching elements still correctly returns zero.
 - The parameter list now respects what you are looking at. `GetElements<Floor>().First().CombinedParams().Table()` shows the Floor's own (instance) parameters plus native properties; `GetElements<FloorType>().First().CombinedParams().Table()` shows the type's parameters plus native properties, and no instance parameters. Previously it showed both scopes for everything — duplicating every row on a type and mixing a floor's `Thickness` with its type's `Default Thickness`. Native properties appear in both because they belong to neither scope.
-- A plain table of elements no longer fails on a Room. `GetElements("Rooms").Table()` used to raise because a Room has no Family or Type parameter; it now shows `Id | Name | Area (m²) | Category` — the area in your project's area unit. The same fix covers any category without Family/Type. Reads of native properties are also much faster, so large parameter tables no longer freeze Revit.
+- A plain table of elements no longer fails on a Room. `GetElements("Rooms").Table()` used to raise because a Room has no Family or Type parameter; it now shows `Id | Name | Area (m²) | Category` — the area in your project's area unit. Other elements without Family/Type values keep `Id | Family | Type | Category` with blank Family/Type cells (elements that declare an Area, such as Rooms and Areas, get the Name and Area columns). Reads of native properties are also much faster, so large parameter tables no longer freeze Revit.
 - Asking a parameter for a number with no unit now gives it in **your project's unit**, the same unit the string accessor uses. `GetNum("Area")` used to return square feet while `GetStr("Area")` returned square metres for the same room. Pass a unit (like `"ft2"`) to override, and the number stays exact unless you ask for a number of decimals.
 - Tables show the full value — no more silent cut-off at 12 digits — and the default `Area` column is labelled with its unit, such as `Area (m²)`.
 - A table you build yourself also labels its columns: if a column's number came from a unit (your project's unit, or one you asked for like `"m2"`), the header says so — `Area (m²)` — and the cells stay plain numbers you can sum and compare. The unit appears only in the header; a cell shows just the number (or text).
 - When you edit a number in a table cell, what you type is read in the unit that column was shown in. If the column is in your project's units, type project units; if it was shown with a unit like `cm`, type that.
 - Print statements and tables now come back in the order you wrote them, instead of all the text being moved to the top.
-- A last line that ends with a semicolon — `GetElements("Walls").Count();` — no longer comes back blank. Paracore shows the value and tells you to drop the `;` to have it returned directly. (This applies when that line is the whole snippet.)
+- The `Pipeline:` line now includes narrowing steps such as `.Take(2)` and `.Skip(3)` — `GetElements("Walls").Select(w => new { w.Id }).Take(2).Table()` shows `198 → 2 → table`. Sorting and projection steps stay quiet, and the same calls on an ordinary list do not report.
+- A line that is only a statement — one ending in a semicolon, or a declaration such as `var w = GetElements("Walls");` — prints nothing, as in C#. The last line's value is shown when you leave off the semicolon (`GetElements("Walls").Count()`); use `Println(...)` to print from a statement, and `.Table()` to display a list of rows. The REPL no longer adds explanatory hint text to empty output; that guidance lives in the docs and help.
 - The built-in parameter list now shows `Category` once instead of twice.
 - `x.GetType().Name` works again to get an element's type name as text. The rest of .NET reflection stays blocked.
 
@@ -52,7 +53,7 @@ A short, plain-language history. Technical details for each version are on the [
 
 ### When a delete does nothing, it now tells you
 
-If you ran a bulk delete and every element was skipped — for example because the elements were pinned — Paracore used to report success. Now it tells you plainly that nothing was deleted and why, and names the pinned elements so you can unpin them. A delete that genuinely fails gives you the reason.
+If you ran a bulk delete and every element was skipped — for example because the elements were pinned — Paracore used to report success. Now it tells you plainly how many elements were deleted and how many were skipped, and why — for example `Delete: 0 element(s), 3 skipped (3 pinned …)` with the unpin instruction. A delete that genuinely fails gives you the reason.
 
 ### Exporting a view will not quietly show you the wrong one
 
