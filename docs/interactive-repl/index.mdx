@@ -42,12 +42,6 @@ Paracore's extension methods (`GetElements`, `.WhereParam`, `.Table`, …) are s
 
 The panel is called **REPL Playground**. Its toolbar gives you **New**, **Clear**, **Open**, **Save**, **Save As** and **Recent Files**. Saved snippets open in the same editor; their name appears in History instead of `REPL Playground`.
 
-<kbd>Tab</kbd> indents by four spaces and <kbd>Shift</kbd>+<kbd>Tab</kbd> outdents — the whole line at the cursor, or every selected line. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs the code, <kbd>Ctrl</kbd>+<kbd>S</kbd> saves the snippet.
-
-:::note[If Tab makes the cursor disappear instead of indenting]
-Some early 4.9.1 desktop installs had a hidden editor mode — switched by <kbd>Ctrl</kbd>+<kbd>M</kbd> — in which <kbd>Tab</kbd> moves focus out of the editor instead of indenting, so the cursor seems to vanish and nothing is indented. **Press <kbd>Ctrl</kbd>+<kbd>M</kbd> once** to switch Tab back to indenting. Current desktop builds ignore <kbd>Ctrl</kbd>+<kbd>M</kbd> in the REPL playground, so this cannot happen; reinstalling the latest desktop app gives you that too.
-:::
-
 A bare expression prints its own result:
 
 ```csharp

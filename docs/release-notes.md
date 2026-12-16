@@ -51,9 +51,6 @@ A short, plain-language history. Technical details for each version are on the [
 - The configurator resolves parameter availability once, so a gated parameter no longer blocks Run with a false "Required" error.
 - Gallery search is literal again — a word like `Active` no longer matches unrelated scripts.
 - The script Builder (Visual Query Builder) now works without Revit open. Categories and parameters fall back to the last ones you saw in Revit, or a built-in list of common categories and their standard parameters, so you can build a query and generate its script while Revit is closed. Generation already ran locally; only the lists needed Revit. It also no longer shows a misleading green "System Ready" status.
-- **Tab in the REPL playground always indents.** The editor had a hidden mode, switched by `Ctrl+M`, where Tab moves focus out of the editor instead of indenting — the cursor simply vanished and Tab did nothing. In the desktop app Tab now always indents (and `Shift+Tab` outdents), and `Ctrl+M` no longer changes that.
-
-> **Already installed the earlier 4.9.1 desktop app?** If pressing Tab in the playground makes the cursor disappear instead of indenting, press **Ctrl+M** once to switch Tab back to indenting — or download and install the desktop app again. Only the desktop installer (`Paracore_4.9.1_x64.msi`) changed; the add-in, the VS Code extension and Paracore-Gen are the same files.
 
 ### When a delete does nothing, it now tells you
 
